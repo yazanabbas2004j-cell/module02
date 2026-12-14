@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Move Planner</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px 15px;
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      color: #202437;
+    }
+
+    .app {
+      max-width: 750px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: 36px;
+    }
+
+    .subtitle {
+      color: #73798d;
+    }
+
+    .countdown {
+      padding: 25px;
+      border-radius: 18px;
+      color: white;
+      background: linear-gradient(120deg, #6554d4, #8878e8);
+      margin-bottom: 20px;
+    }
+
+    .move-date {
+      font-size: 19px;
+      font-weight: bold;
+    }
+
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .time-box {
+      padding: 15px 5px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.15);
+      text-align: center;
+    }
+
+    .time-number {
+      display: block;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .time-unit {
+      font-size: 11px;
+    }
+
+    .card {
+      padding: 24px;
+      border-radius: 18px;
+      background: white;
+      margin-bottom: 20px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: #eeedf7;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: #6958d8;
+      transition: width 0.3s;
+    }
+
+    .progress-caption {
+      color: #73798d;
+      font-size: 13px;
+    }
+
+    .add-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .add-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px;
+      border: 1px solid #dedfeb;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .add-button {
+      padding: 0 18px;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      background: #6958d8;
+    }
+
+    .task-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px;
+      border: 1px solid #e8e9f1;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .task-text {
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+
+    .done .task-text {
+      text-decoration: line-through;
+      color: #9297a7;
+    }
+
+    .delete-button {
+      border: none;
+      background: transparent;
+      color: #c34c5a;
+    }
+
+    .empty {
+      text-align: center;
+      color: #73798d;
+      padding: 20px;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 20px 12px;
+      }
+
+      .card, .countdown {
+        padding: 18px;
+      }
+
+      .time-number {
+        font-size: 24px;
+      }
+
+      .time-unit {
+        font-size: 9px;
+      }
+
+      .move-date {
+        font-size: 16px;
+      }
+
+      .add-form {
+        gap: 6px;
+      }
+
+      .add-button {
+        padding: 0 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="app">
+
+    <h1>Let's get moving.</h1>
+
+    <p class="subtitle">
+      Keep everything organised before moving day.
+    </p>
+
+    <!-- Countdown -->
+
+    <section class="countdown">
+
+      <p>Time until moving day</p>
+
+      <p class="move-date" id="move-date"></p>
+
+      <div class="timer">
+
+        <div class="time-box">
+          <span class="time-number" id="days">00</span>
+          <span class="time-unit">Days</span>
+        </div>
+
+        <div class="time-box">
+          <span class="time-number" id="hours">00</span>
+          <span class="time-unit">Hours</span>
+        </div>
+
+        <div class="time-box">
+          <span class="time-number" id="minutes">00</span>
+          <span class="time-unit">Minutes</span>
+        </div>
+
+        <div class="time-box">
+          <span class="time-number" id="seconds">00</span>
+          <span class="time-unit">Seconds</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Progress -->
+
+    <section class="card">
+
+      <div class="progress-head">
+        <h2>Moving progress</h2>
+        <strong id="progress-number">0%</strong>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <p class="progress-caption" id="progress-caption">
+        Complete a task to get started.
+      </p>
+
+    </section>
+
+    <!-- Tasks -->
+
+    <section class="card">
+
+      <h2>Moving tasks</h2>
+
+      <form class="add-form" id="add-form">
+
+        <input
+          type="text"
+          id="task-input"
+          placeholder="Add a new task..."
+          maxlength="120"
+        >
+
+        <button class="add-button" type="submit">
+          + Add
+        </button>
+
+      </form>
+
+      <ul class="task-list" id="task-list"></ul>
+
+      <div class="empty" id="empty-state">
+        No tasks yet. Add your first task!
+      </div>
+
+    </section>
+
+    <p class="subtitle">
+      Your tasks are saved automatically on this device.
+    </p>
+
+  </main>
+
+  <script>
+
+    // Moving date: 35 days from today at 8:00 AM
+
+    const moveDate = new Date();
+
+    moveDate.setDate(moveDate.getDate() + 35);
+
+    moveDate.setHours(8, 0, 0, 0);
+
+    // Display moving date
+
+    const moveDateText = document.getElementById("move-date");
+
+    moveDateText.textContent =
+      moveDate.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      }) + " · 8:00 AM";
+
+    // Local storage key
+
+    const STORAGE_KEY = "move-planner-tasks";
+
+    // Get HTML elements
+
+    const days = document.getElementById("days");
+    const hours = document.getElementById("hours");
+    const minutes = document.getElementById("minutes");
+    const seconds = document.getElementById("seconds");
+
+    const taskList = document.getElementById("task-list");
+    const taskInput = document.getElementById("task-input");
+    const addForm = document.getElementById("add-form");
+
+    const progressNumber = document.getElementById("progress-number");
+    const progressFill = document.getElementById("progress-fill");
+    const progressCaption = document.getElementById("progress-caption");
+
+    const emptyState = document.getElementById("empty-state");
+
+    // Load saved tasks
+
+    let tasks = [];
+
+    try {
+
+      const savedTasks = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "[]"
+      );
+
+      if (Array.isArray(savedTasks)) {
+
+        tasks = savedTasks.filter(task =>
+          task &&
+          typeof task.id === "string" &&
+          typeof task.text === "string" &&
+          typeof task.done === "boolean"
+        );
+
+      }
+
+    } catch {
+
+      tasks = [];
+
+    }
+
+    // Save tasks
+
+    function saveTasks() {
+
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(tasks)
+      );
+
+    }
+
+    // Add a new task
+
+    addForm.addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      const text = taskInput.value.trim();
+
+      if (text === "") return;
+
+      const task = {
+        id: Date.now().toString() + Math.random(),
+        text: text,
+        done: false
+      };
+
+      tasks.push(task);
+
+      saveTasks();
+
+      renderTasks();
+
+      taskInput.value = "";
+
+    });
+
+    // Display tasks
+
+    function renderTasks() {
+
+      taskList.innerHTML = "";
+
+      emptyState.hidden = tasks.length > 0;
+
+      tasks.forEach(function(task) {
+
+        const li = document.createElement("li");
+
+        li.className = "task-item";
+
+        if (task.done) {
+          li.classList.add("done");
+        }
+
+        // Checkbox
+
+        const checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+        checkbox.checked = task.done;
+
+        checkbox.addEventListener("change", function() {
+
+          task.done = checkbox.checked;
+
+          saveTasks();
+
+          renderTasks();
+
+        });
+
+        // Task text
+
+        const span = document.createElement("span");
+
+        span.className = "task-text";
+        span.textContent = task.text;
+
+        // Delete button
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete-button";
+
+        deleteButton.addEventListener("click", function() {
+
+          tasks = tasks.filter(function(item) {
+            return item.id !== task.id;
+          });
+
+          saveTasks();
+
+          renderTasks();
+
+        });
+
+        li.appendChild(checkbox);
+        li.appendChild(span);
+        li.appendChild(deleteButton);
+
+        taskList.appendChild(li);
+
+      });
+
+      updateProgress();
+
+    }
+
+    // Update progress bar
+
+    function updateProgress() {
+
+      const total = tasks.length;
+
+      const completed = tasks.filter(function(task) {
+        return task.done;
+      }).length;
+
+      let percentage = 0;
+
+      if (total > 0) {
+        percentage = Math.round((completed / total) * 100);
+      }
+
+      progressNumber.textContent = percentage + "%";
+
+      progressFill.style.width = percentage + "%";
+
+      progressCaption.textContent =
+        `${completed} of ${total} tasks completed`;
+
+    }
+
+    // Countdown function
+
+    function updateCountdown() {
+
+      const now = new Date();
+
+      const difference = moveDate.getTime() - now.getTime();
+
+      if (difference <= 0) {
+
+        days.textContent = "00";
+        hours.textContent = "00";
+        minutes.textContent = "00";
+        seconds.textContent = "00";
+
+        return;
+
+      }
+
+      const totalSeconds = Math.floor(difference / 1000);
+
+      days.textContent = Math.floor(
+        totalSeconds / 86400
+      ).toString().padStart(2, "0");
+
+      hours.textContent = Math.floor(
+        (totalSeconds % 86400) / 3600
+      ).toString().padStart(2, "0");
+
+      minutes.textContent = Math.floor(
+        (totalSeconds % 3600) / 60
+      ).toString().padStart(2, "0");
+
+      seconds.textContent = (
+        totalSeconds % 60
+      ).toString().padStart(2, "0");
+
+    }
+
+    // Start application
+
+    renderTasks();
+
+    updateCountdown();
+
+    setInterval(updateCountdown, 1000);
+
+  </script>
+
+</body>
+</html>

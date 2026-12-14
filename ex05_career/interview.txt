@@ -1,0 +1,29 @@
+Note practice interview. The candidate answers are samples drafted by AI from the CV.
+
+QUESTION 1
+Recruiter Could you tell me about your background and why this position interests you
+Candidate I have 9 years of logistics experience at Kuiper Stellar Transport 4 as a logistics operative and the past 5 as warehouse manager. This position interests me because it combines what I do now, coordinating deliveries, managing a team and working with carriers, with the flow of materials between workshops and suppliers.
+
+QUESTION 2
+Recruiter You would manage 5 order pickers. How would you approach managing this team
+Candidate I currently lead a team of 8 and organise schedules. I have also done order picking and trained new starters, so I know the work. With your team, I would first listen to how they work today, then set clear priorities and make sure everyone knows the schedule.
+
+QUESTION 3
+Recruiter Tell me about a time you reduced errors or improved a process.
+Candidate I rolled out new stock-tracking software in our warehouse, and inventory errors fell by 30%. Here, I would start by finding where errors and delays happen before suggesting changes.
+
+QUESTION 4
+Recruiter Many of our suppliers are Vogons, and you would also be the main contact for carriers. How would you handle this
+Candidate I negotiate with 3 partner carriers in my current role. My Vogon is basic, so I would be open about that, keep messages simple and confirm important points in writing. For a complex negotiation, I would ask for language support.
+
+QUESTION 5
+Recruiter We are looking for GalactiLean certification and good skills with stock software and figures. Where do you stand
+Candidate I do not hold the GalactiLean certification, although I would be interested in learning more about it. I use GalactiStock for stock management, and my spreadsheet level is good, including pivot tables and formulas.
+
+RECRUITER'S FEEDBACK
+- Strengths
+1. Relevant experience in team management and carrier negotiation, clearly linked to the role.
+2. A measurable result (30% fewer inventory errors) and honesty about Vogon and GalactiLean.
+- Areas for improvement
+1. Give a concrete example of managing people, such as a problem faced, the action taken and the outcome.
+2. Explain which stock levels and performance indicators you would track, and how you would reduce lead times.

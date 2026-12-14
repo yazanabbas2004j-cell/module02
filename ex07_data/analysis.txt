@@ -1,0 +1,26 @@
+CLEANING DONE
+- Duplicates removed: [to confirm: number and ids]. The cleaned file alone cannot show this. It has 61 rows and 61 unique ids. Ids 1039 and 1062-1067 are absent, but that does not prove they were duplicates.
+- Possible duplicates checked: "House Stellar" appears twice (1001 Betelgeuse V, 1061 Han Wavel). Both kept, as planet and email differ.
+- Extra spaces in client names: still in the file for 7 ids (1013, 1025, 1030, 1052, 1056, 1057, 1068). Names are trimmed in the table below.
+- Missing revenue: 8 ids are blank (1002, 1003, 1013, 1014, 1017, 1022, 1023, 1054), counted as 0 in totals. 4 ids show 0 (1007, 1020, 1031, 1053).
+- Missing email: 9 ids (1002, 1022, 1033, 1034, 1041, 1042, 1050, 1052, 1055).
+
+ACTIVE CLIENTS TO FOLLOW UP
+Active clients with no order since before 7418 (all have blank or 0 revenue).
+| id   | Client                | Planet          |
+|------|-----------------------|-----------------|
+| 1002 | Space Zenith          | Betelgeuse V    |
+| 1003 | Studio Zenith         | Betelgeuse V    |
+| 1007 | Gallery Arcturus      | Betelgeuse V    |
+| 1013 | Studio Celestial      | Betelgeuse V    |
+| 1017 | Decor Nebula          | Ursa Minor Beta |
+| 1020 | Studio Quasar         | Ursa Minor Beta |
+| 1022 | Space Comet           | Ursa Minor Beta |
+| 1023 | Counter Zenith        | Ursa Minor Beta |
+| 1053 | Workshop Eclipse      | Han Wavel       |
+| 1054 | Boutique of the North | Han Wavel       |
+
+RECOMMENDATIONS FOR MAREK
+1. Contact the 10 clients above and confirm whether each is still active. Eight have an email on file; find contacts for 1002 and 1022.
+2. Protect the top 5 accounts (1042, 1008, 1045, 1044, 1027): EUR 392,945.12, or 37% of EUR 1,059,764.79 total revenue. Start with Decor Arcturus (1042), the largest, which has no email on file.
+3. Try to win back inactive clients with high revenue, starting with Decor Orion (1033, EUR 46,638.44) and Bazaar Pulsar (1052, EUR 26,815.06). Neither has an email on file.
